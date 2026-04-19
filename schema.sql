@@ -3,13 +3,13 @@ CREATE DATABASE clinica_medicala;
 
      CREATE TABLE specializari (
          id INT AUTO_INCREMENT PRIMARY KEY,
-         nume VARCHAR(100) NOT NULL
+         nume unique VARCHAR(100) NOT NULL
      );
 
      CREATE TABLE servicii_medicale (
          id INT AUTO_INCREMENT PRIMARY KEY,
          specializare_id INT,
-         nume VARCHAR(100) NOT NULL,
+         nume unique VARCHAR(100) NOT NULL,
          descriere TEXT,
          pret DECIMAL(10, 2),
          FOREIGN KEY (specializare_id) REFERENCES specializari(id) ON DELETE CASCADE

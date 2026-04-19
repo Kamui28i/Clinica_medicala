@@ -3,13 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.tailwindcss.com"></script>
     <title>Clinica Medicală</title>
-  
+    <script src="https://cdn.tailwindcss.com"></script>
         <!--template css pentru formatare mai usoara-->
     <style>
         body {
-        
             font-family: Arial, sans-serif;
         }
         .hero-bg
@@ -31,6 +29,10 @@
     </style>
 </head>
 <body class="bg-gray-100">
+<?php
+session_start();
+$isLoggedIn = isset($_SESSION['loggedin']) && $_SESSION['loggedin'] === true;
+?>
 <!-- NAvigation Bar -->
     <nav class="bg-blue-600 text-white p-4">
         <ul class="flex space-x-6 justify-center">
@@ -50,8 +52,8 @@
             <div class="container mx-auto px-6 text-center">
                 <h1 class="text-5xl font-bold mb-4">Bine ați venit la Clinica Medicală</h1>
                 <p class="text-xl mb-6">Oferim servicii medicale de înaltă calitate cu o echipă dedicată sănătății dumneavoastră.</p>
+                
                 <a href="#" class="nav-link bg-blue-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-blue-700" data-page="services">Descoperă Serviciile Noastre</a>
-        
             </div>
         </section>
 
@@ -186,7 +188,7 @@
             <img src="https://www.dental-med.ro/wp-content/uploads/2021/11/Poza_CDGjpg-1.jpg" alt="Clinica 1" class="rounded">
             <img src="https://www.dental-med.ro/wp-content/uploads/2021/09/RD22212.jpg" alt="Clinica 2" class="rounded">
             <img src="https://fourdesign.ro/wp-content/uploads/2022/05/Poza-coperta-1024x640.jpg" alt="Clinica 3" class="rounded">
-        </div>
+         </div>
     </div>
 
 <!-- Pagina contact, nu se salveza nicaieri, doar va afisa un mesaj-->    
@@ -216,7 +218,7 @@
 <!-- Pagina administrare -->
     <div id="admin" class="page container mx-auto p-6">
         <h1 class="text-3xl font-bold mb-4">Administrare</h1>
-        <div id="login-form">
+        <div id="login-form" class="<?php echo $isLoggedIn ? 'hidden' : ''; ?>">
             <h2 class="text-2xl">Autentificare</h2>
             <form id="admin-login-form" action="admin_login.php" method="POST">
                 <div class="mb-4">
@@ -232,8 +234,8 @@
                 <button type="submit" class="bg-blue-600 text-white p-2 rounded">Autentificare</button>
             </form>
         </div>
-        <div id="admin-panel" class="hidden">
-            <!-- PAgina Admin se incarca dinamic --->
+        <div id="admin-panel" class="<?php echo $isLoggedIn ? '' : 'hidden'; ?>">
+            <?php if ($isLoggedIn) include 'admin_panel.php'; ?>
         </div>
     </div>
 
@@ -246,6 +248,12 @@
                 document.querySelector(`#${link.dataset.page}`).classList.add('active');
             });
         });
+
+        // Show admin page if URL has #admin
+        if (window.location.hash === '#admin') {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelector('#admin').classList.add('active');
+        }
 
         // Contact Form Validation
         document.getElementById('contact-form').addEventListener('submit', (e) => {
@@ -294,7 +302,29 @@
                 valid = false;
             }
 
-            if (valid) e.target.submit();
+            if (valid) {
+                // AJAX login
+                const formData = new FormData(e.target);
+                fetch('admin_login.php', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.text())
+                .then(data => {
+                    if (data === 'success') {
+                        // Load admin panel
+                        fetch('admin_panel.php')
+                        .then(response => response.text())
+                        .then(html => {
+                            document.getElementById('login-form').classList.add('hidden');
+                            document.getElementById('admin-panel').classList.remove('hidden');
+                            document.getElementById('admin-panel').innerHTML = html;
+                        });
+                    } else {
+                        alert(data);
+                    }
+                });
+            }
         });
     </script>
 </body>

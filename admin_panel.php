@@ -7,21 +7,9 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
 
 $conn = new mysqli("localhost", "root", "", "clinica_medicala");
 if ($conn->connect_error) die("Connection failed: " . $conn->connect_error);
-?>
 
-<!DOCTYPE html>
-<html lang="ro">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panou Administrare</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        .error { color: red; font-size: 0.875rem; }
-    </style>
-</head>
-<body class="bg-gray-100">
-    <div class="container mx-auto p-6">
+// Output just the admin panel content
+?>
         <h1 class="text-3xl font-bold mb-4">Panou Administrare</h1>
         <a href="logout.php" class="bg-red-600 text-white p-2 rounded mb-4 inline-block">Deconectare</a>
 
@@ -52,7 +40,7 @@ if ($conn->connect_error) die("Connection failed: " . $conn->connect_error);
                 echo "<form action='manage_specializari.php' method='POST' class='inline ml-2'>";
                 echo "<input type='hidden' name='action' value='delete'>";
                 echo "<input type='hidden' name='id' value='{$row['id']}'>";
-                echo "<button type='submit' class “‘bg-red-600 text-white p-1 rounded'>Șterge</button>";
+                echo "<button type='submit' class='bg-red-600 text-white p-1 rounded'>Șterge</button>";
                 echo "</form></td></tr>";
             }
             ?>
@@ -165,39 +153,3 @@ if ($conn->connect_error) die("Connection failed: " . $conn->connect_error);
             $conn->close();
             ?>
         </table>
-    </div>
-
-    <script>
-        // Client-side validation for forms
-        document.querySelectorAll('form').forEach(form => {
-            form.addEventListener('submit', (e) => {
-                let valid = true;
-                const inputs = form.querySelectorAll('input, select, textarea');
-                inputs.forEach(input => {
-                    const errorSpan = document.getElementById(`${input.id}-error`);
-                    if (errorSpan) errorSpan.textContent = '';
-                    if (input.name === 'nume' && !input.value.trim()) {
-                        document.getElementById('nume-error')?.textContent = 'Numele este obligatoriu';
-                        document.getElementById('nume_serviciu-error')?.textContent = 'Numele este obligatoriu';
-                        document.getElementById('nume_medic-error')?.textContent = 'Numele este obligatoriu';
-                        valid = false;
-                    }
-                    if (input.name === 'specializare_id' && !input.value) {
-                        document.getElementById('specializare_id-error').textContent = 'Specializarea este obligatorie';
-                        valid = false;
-                    }
-                    if (input.name === 'pret' && (isNaN(input.value) || input.value <= 0)) {
-                        document.getElementById('pret-error').textContent = 'Prețul trebuie să fie un număr pozitiv';
-                        valid = false;
-                    }
-                    if (input.name === 'specializare' && !input.value.trim()) {
-                        document.getElementById('specializare_medic-error').textContent = 'Specializarea este obligatorie';
-                        valid = false;
-                    }
-                });
-                if (!valid) e.preventDefault();
-            });
-        });
-    </script>
-</body>
-</html>

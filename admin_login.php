@@ -19,12 +19,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($row = $result->fetch_assoc()) {
         if (password_verify($password, $row['password'])) {
             $_SESSION['loggedin'] = true;
-            header("Location: admin_panel.php");
+            echo "success";
         } else {
-            die("Parolă incorectă");
+            echo "Parolă incorectă";
         }
     } else {
-        die("Utilizator inexistent");
+        echo "Utilizator inexistent";
     }
     $stmt->close();
     $conn->close();

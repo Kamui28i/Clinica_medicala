@@ -37,5 +37,5 @@ if ($action === 'add') {
     $stmt->close();
 }
 $conn->close();
-header("Location: admin_panel.php");
+header("Location: index.php#admin");
 ?>

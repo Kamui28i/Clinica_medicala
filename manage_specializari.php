@@ -11,7 +11,6 @@ if ($conn->connect_error) die("Connection failed: " . $conn->connect_error);
 $action = $_POST['action'] ?? '';
 if ($action === 'add') {
     $nume = $_POST['nume'] ?? '';
-    if (empty($nume)) die("Numele este obligatoriu");
     $stmt = $conn->prepare("INSERT INTO specializari (nume) VALUES (?)");
     $stmt->bind_param("s", $nume);
     $stmt->execute();
@@ -33,5 +32,5 @@ if ($action === 'add') {
     $stmt->close();
 }
 $conn->close();
-header("Location: admin_panel.php");
+header("Location: index.php#admin");
 ?>
