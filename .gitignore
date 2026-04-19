@@ -1,0 +1,61 @@
+# Environment and configuration files
+.env
+.env.local
+.env.production
+
+# PHP error logs
+*.log
+error_log
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Node.js (if any)
+node_modules/
+npm-debug.log*
+
+# Composer (if used)
+vendor/
+
+# Temporary files
+tmp/
+temp/
+
+# Cache directories
+cache/
+*.cache
+
+# XAMPP specific
+/xampp/
+/htdocs/
+
+# Session files
+session/
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Sensitive files
+config.php
+database.php
+secrets.php
